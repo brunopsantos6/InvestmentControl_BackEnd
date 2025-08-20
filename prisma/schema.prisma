@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InvestmentType {
+  STOCK
+  FUND
+  BOND
+  CRYPTO
+  OTHER
+}
+
+model Investment {
+  id              String   @id @default(uuid())
+  name            String
+  type            InvestmentType
+  investedAmount  Float
+  investmentDate  DateTime
+}
